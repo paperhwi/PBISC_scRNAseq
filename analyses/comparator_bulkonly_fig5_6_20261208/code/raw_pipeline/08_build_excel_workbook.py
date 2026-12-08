@@ -25,6 +25,7 @@ SHEETS = [
     ("QC_COVID_Rare_Markers", "audit_covid_rare_label_support.csv"),
     ("QC_PBISC_Depth_OOF_R2", "qc_pbisc_umi_target_association.csv"),
     ("Fig5_PreHarmony_iLISI", "fig5_pre_pca_ilisi_5way.csv"),
+    ("Fig5_PostHarmony_iLISI", "fig5_post_harmony_ilisi_5way.csv"),
     ("Fig5_Comp_L1_vs_RealB", "fig5_composition_L1_vs_RealB.csv"),
     ("Fig5_Comp_Summary", "fig5_composition_5way_summary.csv"),
     ("Fig5_Comp_Bootstrap", "fig5_composition_5way_bootstrap.csv"),

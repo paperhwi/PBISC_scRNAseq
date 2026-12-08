@@ -67,6 +67,18 @@ def check_manifest():
     print(f"[PASS] Manifest SHA-256 verified ({checked} files)")
 
 
+def check_fig5_ilisi():
+    pre = pd.read_csv(TAB_DIR / "fig5_pre_pca_ilisi_5way.csv").set_index(["cohort", "source"])
+    post = pd.read_csv(TAB_DIR / "fig5_post_harmony_ilisi_5way.csv")
+    assert len(post) == len(pre) == 12
+    for row in post.itertuples(index=False):
+        ref_pre = float(pre.loc[(row.cohort, row.source), "ilisi_mean_of_medians"])
+        assert abs(float(row.ilisi_pre_mean_of_medians) - ref_pre) < 1e-6, f"Pre-PCA iLISI mismatch {row}"
+        assert abs(float(row.ilisi_delta_post_minus_pre) - (float(row.ilisi_post_mean_of_medians) - float(row.ilisi_pre_mean_of_medians))) < 1e-10
+        assert abs(np.mean([row.ilisi_post_seed0, row.ilisi_post_seed1, row.ilisi_post_seed2]) - float(row.ilisi_post_mean_of_medians)) < 1e-10
+    print(f"[PASS] Fig 5 pre-PCA & post-Harmony 30D PCA iLISI cross-checked ({len(post)} rows)")
+
+
 def check_fig5_composition():
     units = pd.read_csv(TAB_DIR / "fig5_composition_5way_units.csv")
     summ = pd.read_csv(TAB_DIR / "fig5_composition_5way_summary.csv")
@@ -185,6 +197,7 @@ def export_excel():
         ("QC_COVID_Rare_Markers", "audit_covid_rare_label_support.csv"),
         ("QC_PBISC_Depth_OOF_R2", "qc_pbisc_umi_target_association.csv"),
         ("Fig5_PreHarmony_iLISI", "fig5_pre_pca_ilisi_5way.csv"),
+        ("Fig5_PostHarmony_iLISI", "fig5_post_harmony_ilisi_5way.csv"),
         ("Fig5_Comp_L1_vs_RealB", "fig5_composition_L1_vs_RealB.csv"),
         ("Fig5_Comp_Summary", "fig5_composition_5way_summary.csv"),
         ("Fig5_Comp_Bootstrap", "fig5_composition_5way_bootstrap.csv"),
@@ -230,6 +243,7 @@ def main():
     ap.add_argument("--export-xlsx", action="store_true", help="Also build the formatted multi-sheet Excel workbook.")
     args = ap.parse_args()
     check_manifest()
+    check_fig5_ilisi()
     check_fig5_composition()
     check_fig5_programs()
     check_fig5_deg()

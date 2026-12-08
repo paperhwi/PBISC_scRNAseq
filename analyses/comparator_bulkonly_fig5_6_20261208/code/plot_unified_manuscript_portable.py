@@ -1170,12 +1170,15 @@ def build_figure6(out_dir=DEFAULT_OUT_DIR, formats=("png", "pdf", "svg")):
 
 
 # ===========================================================================
-# SUPP FIG 1: All 4 Generators Post-Harmony UMAP Gallery
+# SUPP FIG 1: All 4 Generators Post-Harmony UMAP Gallery + Post-Harmony iLISI
 # ===========================================================================
 def build_supp1(out_dir=DEFAULT_OUT_DIR, formats=("png", "pdf", "svg")):
-    apply_publication_style(FigureStyle(font_size=11.0, axes_linewidth=2.0))
-    fig, axes = plt.subplots(4, 4, figsize=(16.6, 17.2))
-    plt.subplots_adjust(wspace=0.14, hspace=0.25, top=0.905, bottom=0.055, left=0.06, right=0.98)
+    apply_publication_style(FigureStyle(font_size=10.8, axes_linewidth=2.0))
+    il_df = pd.read_csv(TAB_DIR / "fig5_post_harmony_ilisi_5way.csv")
+    il_map = il_df.set_index(["cohort", "source"])
+
+    fig = plt.figure(figsize=(16.6, 20.6))
+    gs_u = GridSpec(4, 4, figure=fig, left=0.06, right=0.98, top=0.920, bottom=0.262, wspace=0.14, hspace=0.32)
 
     for c_idx, (coh, coh_lab) in enumerate([("sepsis", "Sepsis"), ("covid", "COVID-19")]):
         r_src, r_ct = c_idx * 2, c_idx * 2 + 1
@@ -1184,34 +1187,96 @@ def build_supp1(out_dir=DEFAULT_OUT_DIR, formats=("png", "pdf", "svg")):
             parts = [g.sample(min(25000, len(g)), random_state=42) for _, g in df.groupby("source")]
             sub = pd.concat(parts, ignore_index=True).sample(frac=1.0, random_state=7)
 
-            ax = axes[r_src, m_idx]
+            row_il = il_map.loc[(coh, meth)]
+            post_v = float(row_il["ilisi_post_mean_of_medians"])
+            pre_v = float(row_il["ilisi_pre_mean_of_medians"])
+
+            ax = fig.add_subplot(gs_u[r_src, m_idx])
             cols = np.where(sub["source"] == "Real A", "#BDBDBD", SRC_COL[meth])
             ax.scatter(sub["umap1"], sub["umap2"], c=cols, s=0.72, alpha=0.48, lw=0, rasterized=True)
             clean_umap_ax(ax, df, show_labels=(m_idx == 0))
-            ax.set_title(f"{coh_lab} · Real A vs {meth}", fontsize=10.8, fontweight="bold", color=SRC_COL[meth], pad=5)
-            p_label(ax, chr(ord("a") + c_idx * 8 + m_idx), x=-0.05, y=1.02, size=13.5)
+            ax.set_title(f"{coh_lab} · Real A vs {meth}", fontsize=10.8, fontweight="bold", color=SRC_COL[meth], pad=16)
+            ax.text(0.50, 1.008, f"Post-Harmony iLISI = {post_v:.2f}  (pre-PCA: {pre_v:.2f})",
+                    transform=ax.transAxes, ha="center", va="bottom",
+                    fontsize=8.6, fontweight="bold", color="#272727")
+            p_label(ax, chr(ord("a") + c_idx * 8 + m_idx), x=-0.05, y=1.055, size=13.5)
             if m_idx == 0:
                 ax.text(-0.16, 0.5, f"{coh_lab}\nBy source", transform=ax.transAxes, rotation=90,
                         ha="center", va="center", fontsize=11.0, fontweight="bold", color="black")
 
-            ax2 = axes[r_ct, m_idx]
+            ax2 = fig.add_subplot(gs_u[r_ct, m_idx])
             ct_cols = sub["six_type"].astype(str).map(CT6_COL).fillna("#9A9A9A").to_numpy()
             ax2.scatter(sub["umap1"], sub["umap2"], c=ct_cols, s=0.72, alpha=0.58, lw=0, rasterized=True)
             clean_umap_ax(ax2, df, show_labels=(m_idx == 0))
-            ax2.set_title(f"{coh_lab} · {meth} (six types)", fontsize=10.2, fontweight="bold", color="#333333", pad=4)
+            ax2.set_title(f"{coh_lab} · {meth} (six types)", fontsize=10.2, fontweight="bold", color="#333333", pad=5)
             p_label(ax2, chr(ord("a") + c_idx * 8 + 4 + m_idx), x=-0.05, y=1.02, size=13.5)
             if m_idx == 0:
                 ax2.text(-0.16, 0.5, f"{coh_lab}\nSix types", transform=ax2.transAxes, rotation=90,
                          ha="center", va="center", fontsize=11.0, fontweight="bold", color="black")
 
+    # ---- Bottom quantitative summary band (q, r): Pre-PCA vs Post-Harmony 30D PCA iLISI ----
+    gs_il = GridSpec(1, 2, figure=fig, left=0.065, right=0.98, top=0.182, bottom=0.056, wspace=0.16)
+    src_il_order = [
+        ("Real B", "Real B", PALETTE["gray_2"], None),
+        ("PBISC", "PBISC", SRC_COL["PBISC"], None),
+        ("scSemiProfiler", "scSemi-\nProfiler", SRC_COL["scSemiProfiler"], None),
+        ("Bulk2SC", "Bulk2SC", SRC_COL["Bulk2SC"], None),
+        ("bulk2scDiff", "bulk2scDiff\n(cal)", SRC_COL["bulk2scDiff"], None),
+        ("bulk2scDiff_measured", "bulk2scDiff\n(meas)", SRC_COL["bulk2scDiff_measured"], "///"),
+    ]
+    x_il = np.arange(len(src_il_order))
+    bw = 0.36
+    for c_idx, (coh, coh_lab, let) in enumerate([
+        ("sepsis", "Sepsis (Ye 2026)", "q"),
+        ("covid", "COVID-19 (Imperial ESKD)", "r"),
+    ]):
+        ax = fig.add_subplot(gs_il[0, c_idx])
+        ax.axhline(1.0, color="#4D4D4D", ls="--", lw=1.3, zorder=1)
+        for si, (skey, slab, col, hatch) in enumerate(src_il_order):
+            r = il_map.loc[(coh, skey)]
+            v_pre = float(r["ilisi_pre_mean_of_medians"])
+            sd_pre = float(r["ilisi_pre_sd_of_medians"])
+            v_post = float(r["ilisi_post_mean_of_medians"])
+            sd_post = float(r["ilisi_post_sd_of_medians"])
+
+            ax.bar(si - bw / 2, v_pre, width=bw, color=PALETTE["neutral"], edgecolor="black", lw=1.2,
+                   hatch=hatch, yerr=sd_pre, error_kw=dict(ecolor="black", elinewidth=1.0, capsize=2.0), zorder=3)
+            ax.bar(si + bw / 2, v_post, width=bw, color=col, edgecolor="black", lw=1.35,
+                   hatch=hatch, yerr=sd_post, error_kw=dict(ecolor="black", elinewidth=1.1, capsize=2.2), zorder=3)
+
+            ax.text(si - bw / 2, v_pre + sd_pre + 0.035, f"{v_pre:.2f}",
+                    ha="center", va="bottom", fontsize=8.1, color="#4D4D4D", fontweight="bold")
+            ax.text(si + bw / 2, v_post + sd_post + 0.035, f"{v_post:.2f}",
+                    ha="center", va="bottom", fontsize=8.6, color="black", fontweight="bold")
+
+        ax.set_xlim(-0.62, len(src_il_order) - 0.38)
+        ax.set_ylim(0.0, 2.24)
+        ax.set_yticks([0.0, 0.5, 1.0, 1.5, 2.0])
+        ax.set_xticks(x_il)
+        ax.set_xticklabels([s[1] for s in src_il_order], fontsize=9.2, fontweight="bold")
+        if c_idx == 0:
+            ax.set_ylabel("30D PCA iLISI vs Real A ↑", fontsize=10.4, fontweight="bold")
+        p_title(ax, f"{coh_lab} · Pre-PCA vs Post-Harmony 30D PCA iLISI (dashed = 1.0)", size=10.8, pad=6)
+        p_label(ax, let, x=-0.08, y=1.05, size=14.0)
+        bar_leg = [
+            Patch(facecolor=PALETTE["neutral"], edgecolor="black", lw=1.1, label="Pre-PCA (before Harmony)"),
+            Patch(facecolor=PALETTE["blue_main"], edgecolor="black", lw=1.2, label="Post-Harmony (after Harmony, 20 iter; colored by source)"),
+        ]
+        ax.legend(handles=bar_leg, loc="upper right", ncol=1, fontsize=8.4, handlelength=1.4, labelspacing=0.25)
+
     src_h = [Line2D([], [], marker="o", ls="", mfc="#BDBDBD", mec="black", mew=0.6, ms=7.5, label="Real A")] + [
         Line2D([], [], marker="o", ls="", mfc=SRC_COL[m], mec="black", mew=0.6, ms=7.5, label=m) for m in GEN_SOURCES_4
     ]
-    fig.legend(handles=src_h, loc="upper center", bbox_to_anchor=(0.52, 0.948), ncol=5, fontsize=10.8, handletextpad=0.35)
+    fig.legend(handles=src_h, loc="upper center", bbox_to_anchor=(0.52, 0.957), ncol=5, fontsize=10.8, handletextpad=0.35)
     ct_h = [Patch(facecolor=CT6_COL[ct], edgecolor="black", lw=0.8, label=f"{ct} ({CT6_SHORT[ct]})") for ct in CT6_ORDER]
-    fig.legend(handles=ct_h, loc="lower center", bbox_to_anchor=(0.52, 0.010), ncol=6, fontsize=10.2, handlelength=1.25)
-    fig.text(0.04, 0.982, "Supplementary Figure 1. Post-Harmony display UMAPs across all four bulk-to-single-cell generators vs Real A",
-             fontsize=14.2, fontweight="bold", ha="left", va="top", color="black")
+    fig.legend(handles=ct_h, loc="center", bbox_to_anchor=(0.52, 0.228), ncol=6, fontsize=10.2, handlelength=1.25)
+    fig.text(0.04, 0.986,
+             "Supplementary Figure 1. Post-Harmony display UMAPs and post-Harmony 30D PCA iLISI across all generators vs Real A",
+             fontsize=13.8, fontweight="bold", ha="left", va="top", color="black")
+    fig.text(0.065, 0.005,
+             "a–p: pairwise post-Harmony 30D PCA UMAPs (2,000 Real-A HVGs, 30 PCs, Harmony max_iter = 20; ≤25,000 cells/source shown); subtitles report 30D post-Harmony and pre-PCA iLISI vs Real A.\n"
+             "q, r: full 30D PCA iLISI (perplexity 30, k = 90, 10,000 queries × 3 seeds; mean of seed medians ± s.d.) across Real B, all four generators, and bulk2scDiff (meas) sensitivity.",
+             fontsize=8.4, color="#4D4D4D", linespacing=1.35)
     return finalize_figure(fig, Path(out_dir) / "SuppFig1_PostHarmony_UMAPs_All4Generators_5way", formats=formats)
 
 

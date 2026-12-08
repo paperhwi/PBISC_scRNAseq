@@ -71,7 +71,7 @@ python analyses/comparator_bulkonly_fig5_6_20261208/verify_tables.py --export-xl
 ### 1. 최종 통합 논문용 그림 (11종, `figures/unified_manuscript/`)
 - **Main Figures (2종)**: `Figure5_BulkOnly_Composition_and_Disease_Programs_5way` (`a–t`), `Figure6_Assigned_Rare_Populations_and_Molecular_Profiles_5way` (`a–h`)
 - **Supplementary Figures (9종)**:
-  - `SuppFig1_PostHarmony_UMAPs_All4Generators_5way` (4종 생성 모델 전체 Post-Harmony UMAP)
+  - `SuppFig1_PostHarmony_UMAPs_All4Generators_5way` (4종 생성 모델 전체 Post-Harmony UMAP + 패널별/요약 Post-Harmony vs Pre-PCA 30D PCA iLISI)
   - `SuppFig2_Donor_Composition_and_12Gene_Heatmaps_5way` (6개 광역 세포군 환자별 비율 + 12유전자 질환 프로그램 히트맵)
   - `SuppFig3_Sepsis_Welch_DEG_5way` (Sepsis 6종 DEG 지표 + 4×5 Volcano grid)
   - `SuppFig4_COVID_Welch_DEG_5way` (COVID-19 6종 DEG 지표 + 4×5 Volcano grid)
