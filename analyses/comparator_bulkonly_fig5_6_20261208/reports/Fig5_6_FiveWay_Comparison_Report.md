@@ -18,6 +18,7 @@ PBiSC는 Sepsis와 ESKD COVID-19 모두에서 4개 광역 세포군 평균 logFC
 | QC 해석 | iLISI는 30D PCA에서 Harmony **이전**에 계산된 source 혼합도다. 전이 투표는 정답 확률로 보정된 지표가 아니다. Bulk2SC 극단치 제외와 COVID HSPC raw marker 진단을 추가했다. |
 | Fig. 6 환자별 희귀 빈도 (2026-12-08) | Supp. Fig. 18 확장의 PBiSC 환자 단위가 이전 PBiSC 라벨 판(2026-11-10)에서 왔고(현재 라벨 대비 최대 3.1%p 차이), COVID 제외 5개 방문도 PBiSC에만 남아 있었다. 현재 라벨과 Bulk2SC·bulk2scDiff와 같은 범위로 PBiSC를 다시 산출했다(Real·scSemiProfiler 보관값은 재산출과 완전 일치). 유의/비유의 판정이 바뀐 항목은 없고 PBiSC 6개 검정의 별 등급만 바뀌었다. |
 | scSemiProfiler 라벨 통일 (2026-12-08) | 기존에 Fig. 5 조성·광역 DEG만 scSemiProfiler 자체 라벨(`six_type`)을 쓰고 질환 프로그램·UMAP·Fig. 6은 Real A 전이 라벨(`six_tr`/`fine_tr`)을 쓰던 혼용을 해소하여, 모든 생성 모델과 모든 Fig. 5–6 패널을 Real A post-Harmony 30-NN 전이 라벨로 통일했다. 통일 후 scSemiProfiler Sepsis B cell은 12/1 단위(control < 2)로 검정 불가(`NA`)가 되어 Sepsis 평균은 적격 3개 세포군(T, NK, Monocyte) 기준이다. 기존 `six_type` 비교값은 민감도 표에 보존했다. |
+| Fig. 6e–h 분자 유사도 하한·범위 일치 (2026-12-08) | `05_fig6_and_rare_deg_compute.py` Step 3에서 `source != "Real"` 조건 때문에 Real에만 세포 수 하한 `≥3`이 걸려 있던 비대칭을 제거하고, 모든 5개 소스에 제출본 원고와 동일한 대칭 하한(`Mono_c06-CD14-MKI67 ≥1`, `CD14mono_dex ≥2`, 기타 `≥3`) 및 표본 범위(Sepsis `adult_HC + adult_sepsis`, COVID-19 `in_primary_scope` case/control)를 적용했다. 재산출 후 Real·PBiSC·scSemiProfiler 19개 그룹이 제출본 PDF(`270` Sepsis / `625` COVID 프로필)와 소수점 6자리까지 완전 일치한다(Bulk2SC·bulk2scDiff 포함 총 `619` / `1,311` 프로필). |
 
 ## 비교 설계와 해석 범위
 
@@ -58,9 +59,9 @@ Sepsis에서는 샘플, COVID-19에서는 환자×조건을 평가 단위로 사
 
 ## Figure 6 · 희귀 상태의 전이, 발현, DEG
 
-- COVID HSPC의 타 환자 Real 대비 중앙 r은 Real 0.597, PBiSC 0.606, Bulk2SC 0.113이었다. Bulk2SC에서 HSPC로 전이된 4,338세포 가운데 4,302개가 ≥0.8 투표를 받았지만, CD34, SPINK2, PRSS57, SOX4 중 2개 이상이 검출된 비율은 1.8%였다. PBiSC는 4,565개 중 90.0%였다. 기준은 COVID 적격 case/control 방문이며, r은 샘플×상태 pseudobulk의 분자 유사도다.
-- 동일 범위에서 CD14mono_dex와 T CD4 cycling 라벨은 비교 bulk 모델 양쪽에서 0개다. PBiSC는 74개와 463개로 전이됐고 각각 ≥0.8 투표는 0개였다. CD14mono_dex의 PBiSC 유사도는 r=0.659(18개 적격 프로파일)로 분자 근거가 일부 있으며, 덱사메타손 노출의 인과효과는 이 비교로 확인할 수 없다.
-- Sepsis 증식 단핵구는 PBiSC에서도 분자 유사도가 낮았다(r≈0.18, Real≈0.67). Sepsis macrophage에서는 Bulk2SC가 PBiSC보다 높은 중앙 유사도를 보였다(0.612 vs 0.568). 희귀 그룹 포착 수는 ≥1 전이 세포의 기준이므로 marker나 환자별 충분한 세포 수를 함께 확인해야 한다.
+- COVID HSPC의 타 환자 Real 대비 중앙 r은 Real 0.596, PBiSC 0.604, Bulk2SC 0.112였다. Bulk2SC에서 HSPC로 전이된 4,338세포 가운데 4,302개가 ≥0.8 투표를 받았지만, CD34, SPINK2, PRSS57, SOX4 중 2개 이상이 검출된 비율은 1.8%였다. PBiSC는 4,565개 중 90.0%였다. 기준은 COVID 적격 case/control 방문이며, r은 샘플×상태 pseudobulk의 분자 유사도다.
+- 동일 범위에서 CD14mono_dex와 T CD4 cycling 라벨은 비교 bulk 모델 양쪽에서 0개다. PBiSC는 74개와 463개로 전이됐고 각각 ≥0.8 투표는 0개였다. CD14mono_dex의 PBiSC 유사도는 r=0.655(18개 적격 프로파일)로 분자 근거가 일부 있으며, 덱사메타손 노출의 인과효과는 이 비교로 확인할 수 없다.
+- Sepsis 증식 단핵구는 PBiSC에서도 분자 유사도가 낮았다(r=0.165, Real=0.522; 전 소스 공통 ≥1세포 기준). Sepsis macrophage에서는 Bulk2SC가 PBiSC보다 높은 중앙 유사도를 보였다(0.616 vs 0.576). 희귀 그룹 포착 수는 ≥1 전이 세포의 기준이므로 marker나 환자별 충분한 세포 수를 함께 확인해야 한다.
 - 희귀 DEG는 방문당 해당 상태 ≥10개 세포 및 조건당 ≥3개 평가 단위 기준으로, 실측에서 9/27개 상태가 가능했다. 아래는 Sepsis Mono HLA-DRA 예다. COVID CD14mono_IFN 및 pDC에서는 전반적으로 raw logFC r이 낮았다.
 
 | 방법 | Case / control | logFC r | AUROC | 동일 방향 recall |

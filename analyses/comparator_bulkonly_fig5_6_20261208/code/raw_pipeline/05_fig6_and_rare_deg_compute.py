@@ -331,10 +331,11 @@ def step2_rare_patient_bootstrap():
 # ==================== 3. Inter-Patient Molecular Similarity & 23/22-Gene Heatmaps (Fig 6e-h) ====================
 def step3_interpatient_similarity_and_markers():
     def min_cells_for(source, subset):
-        # Apply identical Fig 6e-f thresholds symmetrically to all generated sources
-        if source != "Real" and subset == "Mono_c06-CD14-MKI67":
+        # AUDIT FIX 2026-12-08: Apply identical Fig 6e-f thresholds symmetrically to ALL 5 sources
+        # (including Real), matching submitted Nature Communications Methods (p. 29).
+        if subset == "Mono_c06-CD14-MKI67":
             return 1
-        if source != "Real" and subset == "CD14mono_dex":
+        if subset == "CD14mono_dex":
             return 2
         return 3
 
@@ -362,9 +363,11 @@ def step3_interpatient_similarity_and_markers():
             ignore_index=True,
         )
         if coh == "sepsis":
-            vr = obs_real["group"].astype(str).isin(["adult_HC", "adult_ICU_ctrl", "adult_sepsis"]).to_numpy()
+            # Submitted manuscript scope: adult_HC + adult_sepsis (excluding adult_ICU_ctrl)
+            vr = obs_real["group"].astype(str).isin(["adult_HC", "adult_sepsis"]).to_numpy()
         else:
-            vr = ((~obs_real["sample"].astype(str).isin(COVID_EXCL)) & obs_real["group"].astype(str).isin(["covid_negative", "covid_positive"])).to_numpy()
+            # Submitted manuscript scope: covid_negative + covid_positive (primary scope)
+            vr = obs_real["group"].astype(str).isin(["covid_negative", "covid_positive"]).to_numpy()
         obs_real = obs_real.iloc[np.flatnonzero(vr)].reset_index(drop=True)
         X_real = X_real[vr]
 
@@ -389,9 +392,9 @@ def step3_interpatient_similarity_and_markers():
         for src in ["PBISC", "Bulk2SC", "bulk2scDiff"]:
             lbl = pd.read_csv(LBL_FILE[(coh, src)])
             if coh == "sepsis":
-                vm = (lbl["in_primary_scope"] == True) & lbl["group"].astype(str).isin(["adult_HC", "adult_ICU_ctrl", "adult_sepsis"])
+                vm = (lbl["in_primary_scope"] == True) & lbl["group"].astype(str).isin(["adult_HC", "adult_sepsis"])
             else:
-                vm = (lbl["in_primary_scope"] == True) & lbl["group"].astype(str).isin(["covid_negative", "covid_positive"]) & (~lbl["sample_id"].astype(str).isin(COVID_EXCL))
+                vm = (lbl["in_primary_scope"] == True) & lbl["group"].astype(str).isin(["covid_negative", "covid_positive"])
             sel_rows = np.flatnonzero(vm.to_numpy() & lbl["celltype_fine"].astype(str).isin(states).to_numpy())
             sub_lbl = lbl.iloc[sel_rows].reset_index(drop=True)
             h5_rows = sub_lbl["row_index"].to_numpy(dtype=int) if "row_index" in sub_lbl.columns else sel_rows
@@ -427,9 +430,9 @@ def step3_interpatient_similarity_and_markers():
         sc_cols = sc_pos.reindex(genes).to_numpy(dtype=int)
         Xsc = sc.X.tocsr().astype(np.float64)[:, sc_cols]
         if coh == "sepsis":
-            vs = sc_ann["group"].astype(str).isin(["adult_HC", "adult_ICU_ctrl", "adult_sepsis"]).to_numpy()
+            vs = sc_ann["group"].astype(str).isin(["adult_HC", "adult_sepsis"]).to_numpy()
         else:
-            vs = ((~sc_ann["sample"].astype(str).isin(COVID_EXCL)) & sc_ann["group"].astype(str).isin(["covid_negative", "covid_positive"])).to_numpy()
+            vs = sc_ann["group"].astype(str).isin(["covid_negative", "covid_positive"]).to_numpy()
         for st in states:
             mc = min_cells_for("scSemiProfiler", st)
             m = vs & (sc_ann["fine_tr"].astype(str) == st).to_numpy()
@@ -720,6 +723,10 @@ def main():
     if "--supp18-only" in sys.argv:
         step2_rare_patient_bootstrap()
         print(f"\nSupp18 patient-level analysis completed in {time.time()-t0:.1f}s!", flush=True)
+        return
+    if "--similarity-only" in sys.argv:
+        step3_interpatient_similarity_and_markers()
+        print(f"\nFig 6e-h inter-patient similarity & marker heatmaps completed in {time.time()-t0:.1f}s!", flush=True)
         return
     if "--molecular-only" not in sys.argv and not rare_deg_only:
         step1_rare_parent_shares()
