@@ -58,12 +58,14 @@ python analyses/comparator_bulkonly_fig5_6_20261208/verify_tables.py --export-xl
 | `reproduce_all_figures.py` | 통합 논문용 11개 그림(`unified_manuscript/`) + 개별 27개 그림 원클릭 독립 재현 CLI |
 | `verify_tables.py` | `tables/00_data_manifest.csv` SHA-256 무결성 및 핵심 통계량 독립 재계산 검산 |
 | `style_5way.py` | 공통 출판 스타일(색상, 폰트, 벡터/PNG 저장) |
+| `download_comparator_matrices.py` | GitHub Release(`v2026.12.08-bulk2sc-bulk2scdiff-cells`)에서 Bulk2SC·bulk2scDiff annotated `.h5ad` 행렬·Pseudobulk·Harmony 임베딩 자동 다운로드 및 SHA-256 검증 CLI |
+| `annotated_cells/` | Bulk2SC 및 bulk2scDiff(`cal` 전세포 488k/656k, `measured` pub60k 민감도 60k) 세포 단위 Real A 30-NN 전이 라벨 CSV 6종(`.csv.gz`, 총 19.4 MB) |
 | `code/plot_unified_manuscript_portable.py` | 최종 통합 **Figure 5, Figure 6, Supplementary Figures 1–9** 생성 모듈 (번들 데이터 전용) |
 | `code/plot_fig5_portable.py`, `plot_fig6_portable.py`, `plot_qc_portable.py` | 개별 진단 그림 27종 생성 모듈 (번들 데이터 전용) |
-| `code/raw_pipeline/` | 원시 `.h5ad`부터 라벨 전이(`01`), 매트릭스·깊이 QC(`02a`/`02b`, `matched_panel_umi`, `common_panel_umi`, `comparator_umi_variation`, `pbisc_depth_audit`, `pbisc_reference_depth_archive`), UMAP(`03`), Fig. 5/6 계산(`04`/`05`), 민감도(`09`/`10`)를 수행한 원본 분석 코드 전체 |
+| `code/raw_pipeline/` | 원시 `.h5ad`부터 라벨 전이(`01`), 매트릭스·깊이 QC(`02a`/`02b`, `matched_panel_umi`, `common_panel_umi`, `comparator_umi_variation`, `pbisc_depth_audit`, `pbisc_reference_depth_archive`), UMAP(`03`), Fig. 5/6 계산(`04`/`05`), 민감도(`09`/`10`), post-Harmony iLISI(`12`), annotated `.h5ad` 조립(`13`)을 수행한 원본 분석 코드 전체 |
 | `tables/` | 최종 요약·검정 CSV/JSON/히트맵 NPZ, 48종 광역 DEG(`deg_5way/`), 37종 희귀 DEG(`rare_deg_5way/`), `00_data_manifest.csv` |
 | `plot_cache/` | 8종 Post-Harmony UMAP(`.csv.gz`), 정밀 KDE 곡선 캐시(`qc_kde_plot_cache.npz`), 전이 신뢰도 boxplot 통계(`qc_transfer_conf_bxpstats.json`), HSPC/scSemi 단계 메타데이터 JSON |
-| `provenance/` | 비교군 생성본(`comparator_bulkonly_20261206`) README, `SHA256SUMS`, `samples.csv`, `*.RECEIPT.json` |
+| `provenance/` | 비교군 생성본(`comparator_bulkonly_20261206`) README, `SHA256SUMS`, `samples.csv`, `*.RECEIPT.json`, GitHub Release 매니페스트(`release_bulk2sc_bulk2scdiff_manifest.csv`, `SHA256SUMS_release_bulk2sc_bulk2scdiff.txt`) |
 | `reports/` | [`Fig5_6_FiveWay_Comparison_Report.md`](reports/Fig5_6_FiveWay_Comparison_Report.md), [`QC_Report_Bulk2SC_bulk2scDiff_vs_Real_PBISC_scSemi.md`](reports/QC_Report_Bulk2SC_bulk2scDiff_vs_Real_PBISC_scSemi.md), [`Audit_Corrections_20261208.md`](reports/Audit_Corrections_20261208.md) |
 
 ## 재현되는 그림 목록
@@ -86,3 +88,17 @@ python analyses/comparator_bulkonly_fig5_6_20261208/verify_tables.py --export-xl
 - **Figure 5 (8종)**: `Fig5_Part1A_PostHarmony_UMAPs_5way`, `Fig5_Part1B_Expression_Depth_iLISI_Composition_5way`, `Fig5_Part2_Donor_Fractions_All6Types_5way`, `Fig5_Part3A_Published_Disease_Programs_5way`, `Fig5_Part3B_12Gene_Disease_Heatmaps_5way`, `Fig5_Part4A_DEG_Fidelity_Summary_5way`, `Fig5_Part4B_Volcano_Grid_Sepsis_5way`, `Fig5_Part4C_Volcano_Grid_COVID_5way`
 - **Figure 6 (6종)**: `Fig6_Part1A_Rare_Parent_Shares_5way`, `Fig6_Part1B_Rare_Patient_Proportions_5way`, `Fig6_Part2_Rare_UMAP_Localization_5way`, `Fig6_Part3_Rare_Similarity_and_Markers_5way`, `Fig6_Part4A_Rare_Population_DEGs_5way`, `Fig6_Part4B_Rare_DEG_Volcanoes_5way`
 - **QC Figures (13종)**: `QC_Fig1_Depth_Sparsity_Outliers`, `QC_Fig2_GeneCoverage_Dropout_TransferConf`, `QC_Fig3_MatchedSample_PanelUMI`, `QC_Fig4_SharedGenePanel_SampleUMI`, `QC_Fig5_Comparator_UMI_DepthVariation`, `QC_Fig6_PBiSC_BulkFeature_Depth`, `QC_Fig7_PBiSC_Composition_Depth`, `QC_Fig8_PBiSC_ReferenceDepth_Archive`, `QC_Fig9_scSemiProfiler_ExportPanelPoisson`, `QC_Fig8A_HSPC_Chunk_Bistability`, `QC_Fig8B_HSPC_PreHarmony_Identity`, `QC_Fig9A_Bulk2scDiff_Cal_vs_Meas_DEG`, `QC_Fig9B_Bulk2scDiff_Gene_Shifts`
+
+## Bulk2SC 및 bulk2scDiff 생성 세포 라벨 CSV & Annotated `.h5ad` 행렬 자료
+
+- **세포별 라벨 CSV (Git `main` 직접 수록, `annotated_cells/`, 6종 총 19.4 MB)**:
+  - `cell_labels_bulk2sc_sepsis.csv.gz` (`488,000` cells), `cell_labels_bulk2sc_covid.csv.gz` (`656,000` cells)
+  - `cell_labels_bulk2scdiff_cal_sepsis.csv.gz` (`488,000` cells), `cell_labels_bulk2scdiff_cal_covid.csv.gz` (`656,000` cells)
+  - `cell_labels_bulk2scdiff_measured_sepsis_pub60k.csv.gz` (`60,000` pub60k cells), `cell_labels_bulk2scdiff_measured_covid_pub60k.csv.gz` (`60,000` pub60k cells)
+- **대용량 Annotated `.h5ad` 단일세포 카운트 행렬 · Pseudobulk · Harmony 30D 임베딩 (GitHub Release [`v2026.12.08-bulk2sc-bulk2scdiff-cells`](https://github.com/paperhwi/PBISC_scRNAseq/releases/tag/v2026.12.08-bulk2sc-bulk2scdiff-cells), 총 2.71 GB)**:
+  - 모든 `.h5ad`는 원본 카운트 행렬 `X`와 `var`를 바이트 변경 없이 보존하면서 `obs`에 Real A post-Harmony 30-NN 전이 라벨(`celltype_broad`, `celltype_major`, `celltype_fine`, `transfer_confidence`, `label_source`, `in_published_60k`, `in_primary_scope`), `uns['raw_input_sha256']`, `uns['annotation']`을 병합했습니다(`bulk2sc`·`bulk2scdiff_cal`은 `obsm['X_umap_post_harmony_pub60k']` 포함; `bulk2scdiff_measured`는 전세포 원본 `X` + `pub60k` 6만 세포 민감도 라벨 수록).
+  - 다운로드 및 SHA-256 자동 검증:
+    ```bash
+    python analyses/comparator_bulkonly_fig5_6_20261208/download_comparator_matrices.py --list
+    python analyses/comparator_bulkonly_fig5_6_20261208/download_comparator_matrices.py --all
+    ```

@@ -53,3 +53,5 @@ venv/
 !analyses/comparator_bulkonly_fig5_6_20261208/plot_cache/*.csv.gz
 !analyses/comparator_bulkonly_fig5_6_20261208/plot_cache/*.npz
 !analyses/comparator_bulkonly_fig5_6_20261208/provenance/*.csv
+!analyses/comparator_bulkonly_fig5_6_20261208/provenance/*.txt
+!analyses/comparator_bulkonly_fig5_6_20261208/annotated_cells/*.csv.gz
