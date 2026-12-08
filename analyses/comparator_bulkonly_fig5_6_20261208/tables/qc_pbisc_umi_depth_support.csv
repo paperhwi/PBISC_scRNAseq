@@ -1,0 +1,11 @@
+cohort,sample_id,n_cells,median_umi
+covid,C197_2605,2835,1807.0
+covid,C237_2805,5071,1375.0
+covid,C240_2905,2346,1650.5
+covid,C31_1304,3525,1622.0
+covid,C85_2004,3618,1462.0
+sepsis,HC12,3392,2325.5
+sepsis,HC16,8759,1654.0
+sepsis,Res-S174,5135,2006.0
+sepsis,Res-S177,4881,2117.0
+sepsis,Skin-S46,7191,1656.0

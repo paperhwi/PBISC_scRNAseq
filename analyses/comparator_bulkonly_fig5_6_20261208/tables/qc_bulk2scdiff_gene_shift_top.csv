@@ -1,0 +1,9 @@
+gene,sepsis_log2_cal_vs_meas,covid_log2_cal_vs_meas,category
+HBB,4.868,1.693,Plasma/Erythroid rescue
+JCHAIN,2.831,2.284,Plasma/Erythroid rescue
+MZB1,2.476,2.173,Plasma/Erythroid rescue
+TXNDC5,1.659,2.086,Plasma/Erythroid rescue
+DERL3,1.392,1.671,Plasma/Erythroid rescue
+DDX3Y,-1.404,-0.647,5-donor Y-chr shift
+USP9Y,-1.465,-0.331,5-donor Y-chr shift
+RPS4Y1,-2.275,-1.347,5-donor Y-chr shift

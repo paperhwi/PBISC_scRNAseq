@@ -1,0 +1,18 @@
+{
+ "schema": "pbisc.comparator-bulkonly.delivery.v1",
+ "file": "bulk2scdiff_cal_ye2026_sepsis_fig5ref_K4000.h5ad",
+ "sha256": "f3104a7105aacc2f670070cc2fb89582503dfd5ebf2dfed5a18e8bfe0f08e625",
+ "bytes": 333281789,
+ "method": "bulk2scdiff_cal",
+ "cohort": "ye2026_sepsis",
+ "rel": "ye2026_sepsis/bulkonly/fig5_d1",
+ "n_cells": 488000,
+ "n_genes": 6000,
+ "n_samples": 122,
+ "cells_per_sample": 4000,
+ "nnz": 138518866,
+ "median_umi_per_cell": 1682.0,
+ "readback": "shape, gene order, sample order, int32 and exact per-sample count totals equal to the source export",
+ "source_export_sha256": "2e51464c2f4935353cd2aacf4f1e16992a520407715b46bed6eaea725db43fac",
+ "seconds": 120.6
+}

@@ -1,0 +1,165 @@
+WHO_severity,WHO_temp_severity,bulk_sex_call,calc_age,cause_eskd,copd,day_label,diabetes,donor_id,ethnicity,fatal_disease,group,ihd,primary_analysis_eligible,sample_id,sex,sex_flag,smoking,support_donor_overlap,time_from_first_positive_swab,time_from_first_symptoms,wave,waves,n_generated_cells,draw,cohort
+severe,moderate,female,84,DN (bx or presumed),no,18.0,yes.T2,C10,black,False,covid_positive,yes.no.intervention,True,C10_positive_18,F,False,not.current,False,18.0,18.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,female,84,DN (bx or presumed),no,21.0,yes.T2,C10,black,False,covid_positive,yes.no.intervention,True,C10_positive_21,F,False,not.current,False,21.0,21.0,w1,w1,4000,1,imperial_eskd
+severe,mild,female,84,DN (bx or presumed),no,30.0,yes.T2,C10,black,False,covid_positive,yes.no.intervention,True,C10_positive_30,F,False,not.current,False,30.0,30.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,61,DN (bx or presumed),no,6.0,yes.T2,C101,asian,True,covid_positive,yes.cabg,True,C101_positive_6,M,False,not.current,False,6.0,2.0,w2,w2,4000,1,imperial_eskd
+severe,severe,male,61,DN (bx or presumed),no,14.0,yes.T2,C101,asian,True,covid_positive,yes.cabg,True,C101_positive_14,M,False,not.current,False,14.0,10.0,w2,w2,4000,1,imperial_eskd
+,NEGATIVE,male,61,DN (bx or presumed),no,,yes.T2,C101,asian,,covid_negative,yes.cabg,True,C101_negative,M,False,not.current,False,,,w1,w1|w2,4000,1,imperial_eskd
+,NEGATIVE,female,75,DN (bx or presumed),yes,,yes.T2,C105,asian,False,covid_negative,yes.stent,True,C105_negative,F,False,not.current,False,-7.0,-4.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,female,79,GN/Autoimmune,bi,7.0,no,C108,white,True,covid_positive,no,True,C108_positive_7,F,False,not.current,False,7.0,5.0,w2,w2,4000,1,imperial_eskd
+severe,severe,female,79,GN/Autoimmune,bi,12.0,no,C108,white,True,covid_positive,no,True,C108_positive_12,F,False,not.current,False,12.0,10.0,w2,w2,4000,1,imperial_eskd
+severe,severe,female,79,GN/Autoimmune,bi,16.0,no,C108,white,True,covid_positive,no,True,C108_positive_16,F,False,not.current,False,16.0,14.0,w2,w2,4000,1,imperial_eskd
+severe,moderate,male,62,GN/Autoimmune,no,13.0,yes.T2,C11,white,False,covid_positive,no,True,C11_positive_13,M,False,not.current,False,13.0,,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,62,GN/Autoimmune,no,17.0,yes.T2,C11,white,False,covid_positive,no,True,C11_positive_17,M,False,not.current,False,17.0,,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,62,GN/Autoimmune,no,19.0,yes.T2,C11,white,False,covid_positive,no,True,C11_positive_19,M,False,not.current,False,19.0,,w1,w1,4000,1,imperial_eskd
+severe,mild,male,62,GN/Autoimmune,no,21.0,yes.T2,C11,white,False,covid_positive,no,True,C11_positive_21,M,False,not.current,False,21.0,,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,74,Unknown,no,11.0,no,C110,black,False,covid_positive,no,True,C110_positive_11,M,False,never,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,74,Unknown,no,14.0,no,C110,black,False,covid_positive,no,True,C110_positive_14,M,False,never,False,14.0,14.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,male,74,Unknown,no,2.0,no,C110,black,False,covid_positive,no,True,C110_positive_2,M,False,never,False,2.0,2.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,male,74,Unknown,no,4.0,no,C110,black,False,covid_positive,no,True,C110_positive_4,M,False,never,False,4.0,4.0,w1,w1,4000,1,imperial_eskd
+severe,mild,female,61,DN (bx or presumed),no,27.0,yes.T2,C113,white,False,covid_positive,no,True,C113_positive_27,F,False,not.current,False,25.0,27.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,68,DN (bx or presumed),no,13.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_13,M,False,not.current,False,12.0,13.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,68,DN (bx or presumed),no,16.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,68,DN (bx or presumed),no,24.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_24,M,False,not.current,False,23.0,24.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,68,DN (bx or presumed),no,27.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_27,M,False,not.current,False,26.0,27.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,68,DN (bx or presumed),no,31.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_31,M,False,not.current,False,30.0,31.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,68,DN (bx or presumed),no,5.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_5,M,False,not.current,False,4.0,5.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,68,DN (bx or presumed),no,9.0,yes.T2,C114,asian,False,covid_positive,yes.stent,True,C114_positive_9,M,False,not.current,False,8.0,9.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,87,GN/Autoimmune,no,16.0,no,C116,white,False,covid_positive,yes.no.intervention,True,C116_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,87,GN/Autoimmune,no,26.0,no,C116,white,False,covid_positive,yes.no.intervention,True,C116_positive_26,M,False,not.current,False,25.0,26.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,58,DN (bx or presumed),no,11.0,yes.T2,C12,asian,False,covid_positive,yes.stent,True,C12_positive_11,M,False,not.current,False,8.0,11.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,58,DN (bx or presumed),no,17.0,yes.T2,C12,asian,False,covid_positive,yes.stent,True,C12_positive_17,M,False,not.current,False,14.0,17.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,58,DN (bx or presumed),no,19.0,yes.T2,C12,asian,False,covid_positive,yes.stent,True,C12_positive_19,M,False,not.current,False,16.0,19.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,58,DN (bx or presumed),no,22.0,yes.T2,C12,asian,False,covid_positive,yes.stent,True,C12_positive_22,M,False,not.current,False,19.0,22.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,58,DN (bx or presumed),no,24.0,yes.T2,C12,asian,False,covid_positive,yes.stent,True,C12_positive_24,M,False,not.current,False,21.0,24.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,66,DN (bx or presumed),no,25.0,yes.T2,C123,asian,False,covid_positive,yes.stent,True,C123_positive_25,M,False,not.current,False,22.0,25.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,66,DN (bx or presumed),no,35.0,yes.T2,C123,asian,False,covid_positive,yes.stent,True,C123_positive_35,M,False,not.current,False,32.0,35.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,66,DN (bx or presumed),no,10.0,yes.T2,C123,asian,False,covid_positive,yes.stent,True,C123_positive_10,M,False,not.current,False,7.0,10.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,64,Unknown,no,9.0,no,C126,asian,False,covid_positive,no,True,C126_positive_9,M,False,never,False,9.0,9.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,64,Unknown,no,11.0,no,C126,asian,False,covid_positive,no,True,C126_positive_11,M,False,never,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,64,Unknown,no,5.0,no,C126,asian,False,covid_positive,no,True,C126_positive_5,M,False,never,False,5.0,5.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,female,69,DN (bx or presumed),no,11.0,yes.T2,C127,other,False,covid_positive,yes.cabg,True,C127_positive_11,F,False,never,False,8.0,11.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,female,69,DN (bx or presumed),no,16.0,yes.T2,C127,other,False,covid_positive,yes.cabg,True,C127_positive_16,F,False,never,False,13.0,16.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,female,69,DN (bx or presumed),no,23.0,yes.T2,C127,other,False,covid_positive,yes.cabg,True,C127_positive_23,F,False,never,False,20.0,23.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,72,DN (bx or presumed),no,16.0,yes.T2,C128,asian,False,covid_positive,unknown,True,C128_positive_16,M,False,not.current,False,13.0,16.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,72,DN (bx or presumed),no,23.0,yes.T2,C128,asian,False,covid_positive,unknown,True,C128_positive_23,M,False,not.current,False,20.0,23.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,77,Other,no,13.0,yes.T2,C129,other,False,covid_positive,yes.no.intervention,True,C129_positive_13,M,False,not.current,False,12.0,13.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,77,Other,no,3.0,yes.T2,C129,other,False,covid_positive,yes.no.intervention,True,C129_positive_3,M,False,not.current,False,2.0,3.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,77,Other,no,6.0,yes.T2,C129,other,False,covid_positive,yes.no.intervention,True,C129_positive_6,M,False,not.current,False,5.0,6.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,77,Other,no,8.0,yes.T2,C129,other,False,covid_positive,yes.no.intervention,True,C129_positive_8,M,False,not.current,False,7.0,8.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,71,Unknown,yes,,no,C130,other,,covid_negative,no,True,C130_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+moderate,mild,female,77,DN (bx or presumed),no,12.0,yes.T2,C132,asian,False,covid_positive,yes.cabg,True,C132_positive_12,F,False,not.current,False,11.0,12.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,female,77,DN (bx or presumed),no,14.0,yes.T2,C132,asian,False,covid_positive,yes.cabg,True,C132_positive_14,F,False,not.current,False,13.0,14.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,female,77,DN (bx or presumed),no,8.0,yes.T2,C132,asian,False,covid_positive,yes.cabg,True,C132_positive_8,F,False,not.current,False,7.0,8.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,5.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_5,F,False,not.current,False,2.0,5.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,8.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_8,F,False,not.current,False,5.0,8.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,10.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_10,F,False,not.current,False,7.0,10.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,15.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_15,F,False,not.current,False,12.0,15.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,17.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_17,F,False,not.current,False,14.0,17.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,DN (bx or presumed),yes,3.0,yes.T2,C105,asian,False,covid_positive,yes.stent,True,C105_positive_3,F,False,not.current,False,0.0,3.0,w1,w1,4000,1,imperial_eskd
+mild,mild,ambiguous,60,DN (bx or presumed),no,2.0,yes.T2,C137,asian,False,covid_positive,no,True,C137_positive_2,F,True,not.current,False,2.0,-5.0,w2,w2,4000,1,imperial_eskd
+mild,mild,female,60,DN (bx or presumed),no,9.0,yes.T2,C137,asian,False,covid_positive,no,True,C137_positive_9,F,False,not.current,False,9.0,2.0,w2,w2,4000,1,imperial_eskd
+mild,mild,female,60,DN (bx or presumed),no,12.0,yes.T2,C137,asian,False,covid_positive,no,True,C137_positive_12,F,False,not.current,False,12.0,5.0,w2,w2,4000,1,imperial_eskd
+mild,mild,female,60,DN (bx or presumed),no,16.0,yes.T2,C137,asian,False,covid_positive,no,True,C137_positive_16,F,False,not.current,False,16.0,9.0,w2,w2,4000,1,imperial_eskd
+moderate,,female,77,DN (bx or presumed),no,,yes.T2,C138,asian,False,recovery,no,True,C138_recovery,F,False,not.current,False,47.0,42.0,w2,w2,4000,1,imperial_eskd
+severe,,male,85,Unknown,no,,no,C139,white,False,recovery,no,True,C139_recovery,M,False,not.current,False,54.0,55.0,w2,w2,4000,1,imperial_eskd
+,NEGATIVE,male,85,Unknown,no,,no,C141,black,,covid_negative,yes.stent,True,C141_negative,M,False,not.current,False,,,w1,w1|w2,4000,1,imperial_eskd
+severe,moderate,female,65,DN (bx or presumed),no,11.0,yes.T2,C145,asian,True,covid_positive,no,True,C145_positive_11,F,False,not.current,False,11.0,11.0,w2,w2,4000,1,imperial_eskd
+critical,severe,male,53,DN (bx or presumed),no,8.0,yes.T2,C147,asian,True,covid_positive,yes.stent,True,C147_positive_8,M,False,unknown,False,8.0,6.0,w2,w2,4000,1,imperial_eskd
+mild,mild,male,76,Other,no,14.0,no,C149,white,False,covid_positive,no,True,C149_positive_14,M,False,not.current,False,14.0,14.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,76,Other,no,3.0,no,C149,white,False,covid_positive,no,True,C149_positive_3,M,False,not.current,False,3.0,3.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,50,DN (bx or presumed),no,,yes.T2,C153,asian,,covid_negative,no,True,C153_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,62,DN (bx or presumed),no,,no,C162,white,,covid_negative,no,True,C162_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,69,GN/Autoimmune,no,,no,C163,asian,,covid_negative,no,True,C163_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,78,Other,no,,no,C166,white,,covid_negative,no,True,C166_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+mild,mild,male,75,DN (bx or presumed),no,12.0,yes.T2,C168,asian,False,covid_positive,no,True,C168_positive_12,M,False,not.current,False,12.0,,w2,w2,4000,1,imperial_eskd
+mild,mild,female,73,Unknown,no,12.0,no,C169,asian,False,covid_positive,yes.no.intervention,True,C169_positive_12,F,False,not.current,False,12.0,,w2,w2,4000,1,imperial_eskd
+,NEGATIVE,male,56,GN/Autoimmune,no,,no,C173,black,,covid_negative,no,True,C173_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,64,Unknown,no,14.0,no,C18,asian,False,covid_positive,no,True,C18_positive_14,M,False,not.current,False,14.0,9.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,64,Unknown,no,15.0,no,C18,asian,False,covid_positive,no,True,C18_positive_15,M,False,not.current,False,15.0,10.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,64,Unknown,no,17.0,no,C18,asian,False,covid_positive,no,True,C18_positive_17,M,False,not.current,False,17.0,12.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,64,Unknown,no,19.0,no,C18,asian,False,covid_positive,no,True,C18_positive_19,M,False,not.current,False,19.0,14.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,48,GN/Autoimmune,no,,no,C180,asian,,covid_negative,yes.cabg,True,C180_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+mild,mild,male,70,DN (bx or presumed),copd,9.0,yes.T2,C187,other,False,covid_positive,no,True,C187_positive_9,M,False,not.current,False,9.0,5.0,w2,w2,4000,1,imperial_eskd
+,NEGATIVE,male,55,HTN/vascular,no,,no,C189,black,,covid_negative,no,True,C189_negative,M,False,ex,False,,,w1,w1,4000,1,imperial_eskd
+severe,mild,male,62,DN (bx or presumed),no,16.0,yes.T2,C20,asian,False,covid_positive,yes.stent,True,C20_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,56,HTN/vascular,no,,no,C201,black,,covid_negative,no,True,C201_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+critical,critical,male,80,Other,no,26.0,no,C21,white,True,covid_positive,yes.stent,True,C21_positive_26,M,False,not.current,False,25.0,26.0,w1,w1,4000,1,imperial_eskd
+critical,severe,male,80,Other,no,10.0,no,C21,white,True,covid_positive,yes.stent,True,C21_positive_10,M,False,not.current,False,9.0,10.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,80,Other,no,16.0,no,C21,white,True,covid_positive,yes.stent,True,C21_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,65,DN (bx or presumed),no,8.0,yes.T2,C22,asian,False,covid_positive,yes.no.intervention,True,C22_positive_8,M,False,not.current,False,8.0,8.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,65,DN (bx or presumed),no,11.0,yes.T2,C22,asian,False,covid_positive,yes.no.intervention,True,C22_positive_11,M,False,not.current,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,65,DN (bx or presumed),no,13.0,yes.T2,C22,asian,False,covid_positive,yes.no.intervention,True,C22_positive_13,M,False,not.current,False,13.0,13.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,HTN/vascular,no,8.0,no,C24,white,False,covid_positive,yes.no.intervention,True,C24_positive_8,F,False,not.current,False,8.0,,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,HTN/vascular,no,11.0,no,C24,white,False,covid_positive,yes.no.intervention,True,C24_positive_11,F,False,not.current,False,11.0,,w1,w1,4000,1,imperial_eskd
+mild,mild,female,75,HTN/vascular,no,13.0,no,C24,white,False,covid_positive,yes.no.intervention,True,C24_positive_13,F,False,not.current,False,13.0,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,65,HTN/vascular,no,,no,C241,black,,covid_negative,no,True,C241_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,59,GN/Autoimmune,no,,no,C242,other,,covid_negative,no,True,C242_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,62,HTN/vascular,no,,no,C245,asian,,covid_negative,no,True,C245_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,38,DN,no,14.0,yes.T1,C25,black,False,covid_positive,no,True,C25_positive_14,M,False,unknown,False,14.0,14.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,38,DN,no,16.0,yes.T1,C25,black,False,covid_positive,no,True,C25_positive_16,M,False,unknown,False,16.0,16.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,38,DN,no,18.0,yes.T1,C25,black,False,covid_positive,no,True,C25_positive_18,M,False,unknown,False,18.0,18.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,female,68,HTN/vascular,no,,no,C257,asian,,covid_negative,no,True,C257_negative,F,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+mild,mild,male,85,HTN/vascular,no,6.0,no,C27,asian,False,covid_positive,no,True,C27_positive_6,M,False,never,False,5.0,6.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,85,HTN/vascular,no,8.0,no,C27,asian,False,covid_positive,no,True,C27_positive_8,M,False,never,False,7.0,8.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,39,GN/Autoimmune,no,8.0,no,C31,black,False,covid_positive,no,False,C31_positive_8,F,False,never,True,4.0,8.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,39,GN/Autoimmune,no,13.0,no,C31,black,False,covid_positive,no,False,C31_positive_13,F,False,never,True,9.0,13.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,39,GN/Autoimmune,no,15.0,no,C31,black,False,covid_positive,no,False,C31_positive_15,F,False,never,True,11.0,15.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,76,Unknown,no,16.0,no,C32,white,True,covid_positive,no,True,C32_positive_16,M,False,not.current,False,16.0,,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,75,Unknown,no,,yes.T2,C33,asian,,covid_negative,yes.cabg,True,C33_negative,M,False,not.current,False,,,w1,w1|w2,4000,1,imperial_eskd
+critical,critical,male,75,Unknown,no,11.0,yes.T2,C33,asian,True,covid_positive,yes.cabg,True,C33_positive_11,M,False,not.current,False,11.0,9.0,w2,w2,4000,1,imperial_eskd
+critical,critical,male,75,Unknown,no,16.0,yes.T2,C33,asian,True,covid_positive,yes.cabg,True,C33_positive_16,M,False,not.current,False,16.0,14.0,w2,w2,4000,1,imperial_eskd
+mild,mild,female,74,Genetic,no,9.0,no,C34,white,False,covid_positive,no,True,C34_positive_9,F,False,not.current,False,9.0,9.0,w1,w1,4000,1,imperial_eskd
+critical,critical,female,82,DN (bx or presumed),no,9.0,yes.T2,C37,asian,True,covid_positive,no,True,C37_positive_9,F,False,never,False,2.0,9.0,w1,w1,4000,1,imperial_eskd
+critical,critical,female,82,DN (bx or presumed),no,12.0,yes.T2,C37,asian,True,covid_positive,no,True,C37_positive_12,F,False,never,False,5.0,12.0,w1,w1,4000,1,imperial_eskd
+critical,severe,male,57,Other,no,21.0,yes.T2,C40,black,False,covid_positive,unknown,True,C40_positive_21,M,False,not.current,False,21.0,21.0,w1,w1,4000,1,imperial_eskd
+critical,mild,male,57,Other,no,31.0,yes.T2,C40,black,False,covid_positive,unknown,True,C40_positive_31,M,False,not.current,False,31.0,31.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,57,Other,no,11.0,yes.T2,C40,black,False,covid_positive,unknown,True,C40_positive_11,M,False,not.current,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,57,Other,no,14.0,yes.T2,C40,black,False,covid_positive,unknown,True,C40_positive_14,M,False,not.current,False,14.0,14.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,male,40,DN (bx or presumed),no,4.0,yes.T2,C42,white,False,covid_positive,no,True,C42_positive_4,M,False,never,False,2.0,4.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,40,DN (bx or presumed),no,7.0,yes.T2,C42,white,False,covid_positive,no,True,C42_positive_7,M,False,never,False,5.0,7.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,72,Other,no,9.0,no,C47,white,False,covid_positive,yes.no.intervention,True,C47_positive_9,M,False,not.current,False,7.0,9.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,72,Other,no,13.0,no,C47,white,False,covid_positive,yes.no.intervention,True,C47_positive_13,M,False,not.current,False,11.0,13.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,72,Other,no,18.0,no,C47,white,False,covid_positive,yes.no.intervention,True,C47_positive_18,M,False,not.current,False,16.0,18.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,72,Other,no,2.0,yes.T2,C48,other,True,covid_positive,no,True,C48_positive_2,M,False,not.current,False,0.0,2.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,72,Other,no,4.0,yes.T2,C48,other,True,covid_positive,no,True,C48_positive_4,M,False,not.current,False,2.0,4.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,66,DN (bx or presumed),no,14.0,yes.T2,C50,asian,False,covid_positive,no,True,C50_positive_14,M,False,not.current,False,13.0,14.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,66,DN (bx or presumed),no,16.0,yes.T2,C50,asian,False,covid_positive,no,True,C50_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+severe,severe,male,66,DN (bx or presumed),no,19.0,yes.T2,C50,asian,False,covid_positive,no,True,C50_positive_19,M,False,not.current,False,18.0,19.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,66,DN (bx or presumed),no,23.0,yes.T2,C50,asian,False,covid_positive,no,True,C50_positive_23,M,False,not.current,False,22.0,23.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,72,DN (bx or presumed),no,2.0,no,C58,white,False,covid_positive,unknown,True,C58_positive_2,F,False,not.current,False,2.0,,w2,w2,4000,1,imperial_eskd
+severe,mild,male,47,HTN/vascular,no,12.0,no,C59,asian,False,covid_positive,no,True,C59_positive_12,M,False,not.current,False,11.0,12.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,47,HTN/vascular,no,16.0,no,C59,asian,False,covid_positive,no,True,C59_positive_16,M,False,not.current,False,15.0,16.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,80,DN (bx or presumed),yes,29.0,yes.T2,C60,white,False,covid_positive,no,True,C60_positive_29,M,False,not.current,False,27.0,29.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,80,DN (bx or presumed),yes,33.0,yes.T2,C60,white,False,covid_positive,no,True,C60_positive_33,M,False,not.current,False,31.0,33.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,80,DN (bx or presumed),yes,37.0,yes.T2,C60,white,False,covid_positive,no,True,C60_positive_37,M,False,not.current,False,35.0,37.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,80,DN (bx or presumed),yes,11.0,yes.T2,C60,white,False,covid_positive,no,True,C60_positive_11,M,False,not.current,False,9.0,11.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,male,45,DN (bx or presumed),no,8.0,yes.T2,C63,black,False,covid_positive,yes.stent,True,C63_positive_8,M,False,not.current,False,5.0,8.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,45,DN (bx or presumed),no,15.0,yes.T2,C63,black,False,covid_positive,yes.stent,True,C63_positive_15,M,False,not.current,False,12.0,15.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,male,61,DN (bx or presumed),no,,yes.T2,C64,asian,,covid_negative,yes.stent,True,C64_negative,M,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+critical,critical,male,73,HTN/vascular,no,23.0,no,C65,white,False,covid_positive,yes.cabg,True,C65_positive_23,M,False,not.current,False,18.0,23.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,73,HTN/vascular,no,27.0,no,C65,white,False,covid_positive,yes.cabg,True,C65_positive_27,M,False,not.current,False,22.0,27.0,w1,w1,4000,1,imperial_eskd
+critical,severe,male,73,HTN/vascular,no,36.0,no,C65,white,False,covid_positive,yes.cabg,True,C65_positive_36,M,False,not.current,False,31.0,36.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,73,HTN/vascular,no,15.0,no,C65,white,False,covid_positive,yes.cabg,True,C65_positive_15,M,False,not.current,False,10.0,15.0,w1,w1,4000,1,imperial_eskd
+critical,severe,male,73,HTN/vascular,no,20.0,no,C65,white,False,covid_positive,yes.cabg,True,C65_positive_20,M,False,not.current,False,15.0,20.0,w1,w1,4000,1,imperial_eskd
+critical,severe,female,60,Unknown,no,5.0,no,C66,black,True,covid_positive,no,True,C66_positive_5,F,False,never,False,0.0,5.0,w1,w1,4000,1,imperial_eskd
+moderate,moderate,female,75,Unknown,no,3.0,no,C67,other,False,covid_positive,no,True,C67_positive_3,F,False,never,False,2.0,3.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,75,Other,no,5.0,no,C68,other,False,covid_positive,no,True,C68_positive_5,M,False,not.current,False,5.0,5.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,83,Other,no,9.0,yes.T2,C7,black,False,covid_positive,no,True,C7_positive_9,M,False,not.current,False,9.0,9.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,83,Other,no,11.0,yes.T2,C7,black,False,covid_positive,no,True,C7_positive_11,M,False,not.current,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+severe,moderate,male,88,DN (bx or presumed),no,9.0,yes.T2,C73,white,False,covid_positive,yes.stent,True,C73_positive_9,M,False,not.current,False,5.0,9.0,w1,w1,4000,1,imperial_eskd
+severe,mild,male,88,DN (bx or presumed),no,14.0,yes.T2,C73,white,False,covid_positive,yes.stent,True,C73_positive_14,M,False,not.current,False,10.0,14.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,female,64,Unknown,no,11.0,no,C77,white,True,covid_positive,no,True,C77_positive_11,F,False,not.current,False,7.0,11.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,female,69,DN (bx or presumed),no,16.0,yes.T2,C80,asian,False,covid_positive,no,True,C80_positive_16,F,False,never,False,14.0,16.0,w1,w1,4000,1,imperial_eskd
+mild,mild,female,60,HTN/vascular,no,8.0,no,C82,other,False,covid_positive,no,True,C82_positive_8,F,False,not.current,False,8.0,8.0,w1,w1,4000,1,imperial_eskd
+critical,moderate,male,75,DN (bx or presumed),no,3.0,yes.T2,C84,asian,True,covid_positive,yes.cabg,True,C84_positive_3,M,False,not.current,False,3.0,3.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,71,DN (bx or presumed),no,13.0,yes.T2,C87,asian,False,covid_positive,unknown,True,C87_positive_13,M,False,not.current,False,13.0,13.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,71,DN (bx or presumed),no,9.0,yes.T2,C87,asian,False,covid_positive,unknown,True,C87_positive_9,M,False,not.current,False,9.0,9.0,w1,w1,4000,1,imperial_eskd
+mild,mild,male,71,DN (bx or presumed),no,11.0,yes.T2,C87,asian,False,covid_positive,unknown,True,C87_positive_11,M,False,not.current,False,11.0,11.0,w1,w1,4000,1,imperial_eskd
+,NEGATIVE,female,70,DN (bx or presumed),no,,yes.T2,C89,asian,,covid_negative,yes.cabg,True,C89_negative,F,False,not.current,False,,,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,55,DN (bx or presumed),no,12.0,yes.T2,C9,other,False,covid_positive,yes.cabg,True,C9_positive_12,M,False,current,False,7.0,12.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,55,DN (bx or presumed),no,17.0,yes.T2,C9,other,False,covid_positive,yes.cabg,True,C9_positive_17,M,False,current,False,12.0,17.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,87,Unknown,no,10.0,yes.T2,C93,white,False,covid_positive,unknown,True,C93_positive_10,M,False,not.current,False,10.0,10.0,w1,w1,4000,1,imperial_eskd
+moderate,mild,male,87,Unknown,no,15.0,yes.T2,C93,white,False,covid_positive,unknown,True,C93_positive_15,M,False,not.current,False,15.0,15.0,w1,w1,4000,1,imperial_eskd
+critical,critical,male,60,DN (bx or presumed),no,13.0,yes.T2,C99,white,False,covid_positive,yes.cabg,True,C99_positive_13,M,False,not.current,False,3.0,13.0,w1,w1,4000,1,imperial_eskd
+critical,severe,male,60,DN (bx or presumed),no,16.0,yes.T2,C99,white,False,covid_positive,yes.cabg,True,C99_positive_16,M,False,not.current,False,6.0,16.0,w1,w1,4000,1,imperial_eskd

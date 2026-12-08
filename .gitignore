@@ -43,3 +43,13 @@ venv/
 # Reviewed & outcome-adjudicated Figures 4-7 reproduction package (2026-11-26, no docx/pdf/image binaries)
 !analyses/nature_submission_fig4_7_reviewed_20261126/tables/*.csv
 !analyses/nature_submission_fig4_7_reviewed_20261126/verification_20261126/*.csv
+
+# 5-way Bulk-Only Comparator Benchmark (Real, PBiSC, scSemiProfiler, Bulk2SC, bulk2scDiff; 2026-12-08)
+!analyses/comparator_bulkonly_fig5_6_20261208/tables/*.csv
+!analyses/comparator_bulkonly_fig5_6_20261208/tables/*.csv.gz
+!analyses/comparator_bulkonly_fig5_6_20261208/tables/*.npz
+!analyses/comparator_bulkonly_fig5_6_20261208/tables/deg_5way/*.csv.gz
+!analyses/comparator_bulkonly_fig5_6_20261208/tables/rare_deg_5way/*.csv.gz
+!analyses/comparator_bulkonly_fig5_6_20261208/plot_cache/*.csv.gz
+!analyses/comparator_bulkonly_fig5_6_20261208/plot_cache/*.npz
+!analyses/comparator_bulkonly_fig5_6_20261208/provenance/*.csv

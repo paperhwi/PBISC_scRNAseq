@@ -1,0 +1,17 @@
+cohort,condition,source,composition_L1_vs_RealB
+covid,case,PBISC,0.1985
+covid,case,scSemiProfiler,0.4035
+covid,case,Bulk2SC,0.893
+covid,case,bulk2scDiff,0.2689
+covid,control,PBISC,0.2806
+covid,control,scSemiProfiler,0.2859
+covid,control,Bulk2SC,0.7404
+covid,control,bulk2scDiff,0.2901
+sepsis,case,PBISC,0.1091
+sepsis,case,scSemiProfiler,0.6191
+sepsis,case,Bulk2SC,0.5067
+sepsis,case,bulk2scDiff,0.1617
+sepsis,control,PBISC,0.1413
+sepsis,control,scSemiProfiler,0.1742
+sepsis,control,Bulk2SC,0.3576
+sepsis,control,bulk2scDiff,0.2125

@@ -1,0 +1,16 @@
+cohort,source,state,n_labelled,n_donors,n_vote_ge_0p8,pct_any_HSPC_marker,pct_ge2_HSPC_markers
+covid,PBISC,CD14mono_dex,74,20,0,,
+covid,PBISC,T CD4 cycling,463,60,0,,
+covid,PBISC,HSPC,4565,69,4306,98.66374589266155,90.01095290251916
+covid,PBISC,B_ASC_IgG,3507,64,0,,
+covid,PBISC,pDC,1619,70,1509,,
+covid,Bulk2SC,CD14mono_dex,0,0,0,,
+covid,Bulk2SC,T CD4 cycling,0,0,0,,
+covid,Bulk2SC,HSPC,4338,70,4302,26.671277086214847,1.8211157215306595
+covid,Bulk2SC,B_ASC_IgG,1055,63,0,,
+covid,Bulk2SC,pDC,18068,70,17500,,
+covid,bulk2scDiff,CD14mono_dex,0,0,0,,
+covid,bulk2scDiff,T CD4 cycling,0,0,0,,
+covid,bulk2scDiff,HSPC,9,9,7,44.44444444444444,11.11111111111111
+covid,bulk2scDiff,B_ASC_IgG,946,64,0,,
+covid,bulk2scDiff,pDC,3938,70,3871,,

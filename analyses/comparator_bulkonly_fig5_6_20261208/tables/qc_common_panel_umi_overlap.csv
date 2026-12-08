@@ -1,0 +1,3 @@
+cohort,five_way_n_samples,n_panel_genes,real_scsemi_n_samples,k4000_n_samples,overlapping_donors,overlap_check
+covid,0,5745,102,164,17,verified visit crosswalk and exact donor/condition/swab day
+sepsis,0,5961,34,122,0,identical sample ID or GSM accession

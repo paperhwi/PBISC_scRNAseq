@@ -1,0 +1,13 @@
+{
+  "description": "Audited scSemiProfiler export -> QC-panel mapping -> Poisson count stage CVs (documented in QC report)",
+  "covid": {
+    "title": "a   COVID-19",
+    "export_expected_umi": 1439,
+    "mapped_expected_cv_pct": 0.0
+  },
+  "sepsis": {
+    "title": "b   Sepsis",
+    "export_expected_umi": 1982,
+    "mapped_expected_cv_pct": 3.214
+  }
+}

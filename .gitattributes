@@ -5,3 +5,6 @@
 *.ipynb text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+analyses/comparator_bulkonly_fig5_6_20261208/tables/*.csv text eol=lf
+analyses/comparator_bulkonly_fig5_6_20261208/tables/*.json text eol=lf
+analyses/comparator_bulkonly_fig5_6_20261208/plot_cache/*.json text eol=lf

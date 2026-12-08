@@ -1,0 +1,3 @@
+cohort,n_samples,median_sample_L1_cal_vs_meas,mean_sample_L1_cal_vs_meas,cal_60k_median_conf,meas_60k_median_conf,cal_60k_n_fine,meas_60k_n_fine,cal_pct_T cell,cal_pct_B cell,cal_pct_Monocyte,cal_pct_NK cell,cal_pct_DC,cal_pct_Other,meas_pct_T cell,meas_pct_B cell,meas_pct_Monocyte,meas_pct_NK cell,meas_pct_DC,meas_pct_Other
+sepsis,121,0.25,0.2361,0.5667,0.5667,42,41,56.12,8.89,16.15,13.9,0.73,4.21,53.37,4.99,15.51,22.82,0.61,2.71
+covid,161,0.0858,0.1083,0.7333,0.7333,35,34,59.55,10.83,14.15,12.39,2.0,1.07,58.27,9.02,17.25,13.76,1.33,0.37

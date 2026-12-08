@@ -1,0 +1,18 @@
+{
+ "schema": "pbisc.comparator-bulkonly.delivery.v1",
+ "file": "bulk2scdiff_measured_imperial_eskd_fig5ref_K4000.h5ad",
+ "sha256": "5a13186ddea85613a615986057153536089154b052521d069374c514c49407eb",
+ "bytes": 380951171,
+ "method": "bulk2scdiff_measured",
+ "cohort": "imperial_eskd",
+ "rel": "imperial_eskd/bulkonly/fig5_d1c4",
+ "n_cells": 656000,
+ "n_genes": 6000,
+ "n_samples": 164,
+ "cells_per_sample": 4000,
+ "nnz": 156694849,
+ "median_umi_per_cell": 1293.0,
+ "readback": "shape, gene order, sample order, int32 and exact per-sample count totals equal to the source export",
+ "source_export_sha256": "a642f3e96f5cc8c0b221e3e1205029f6a7ed70fdfd3bd3cf9c14c439c5950f6c",
+ "seconds": 86.9
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Pre-Harmony 30-NN identity in Real-A PCA-30 space of all COVID-19 cells labeled HSPC after Harmony",
+  "PBISC": {
+    "n_total": 4639,
+    "n_hspc": 4158,
+    "n_other": 481
+  },
+  "Bulk2SC": {
+    "n_total": 4622,
+    "n_hspc": 0,
+    "n_t_cell": 4250,
+    "n_monocyte": 264,
+    "n_other": 108
+  }
+}
