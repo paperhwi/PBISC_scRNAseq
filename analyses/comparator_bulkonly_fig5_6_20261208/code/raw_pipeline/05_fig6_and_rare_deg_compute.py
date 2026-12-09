@@ -56,6 +56,8 @@ COMP_H5 = {
     ("covid", "Bulk2SC"): COMP_DIR / "imperial_eskd/bulk2sc_imperial_eskd_fig5ref_K4000.h5ad",
     ("sepsis", "bulk2scDiff"): COMP_DIR / "ye2026_sepsis/bulk2scdiff_cal_ye2026_sepsis_fig5ref_K4000.h5ad",
     ("covid", "bulk2scDiff"): COMP_DIR / "imperial_eskd/bulk2scdiff_cal_imperial_eskd_fig5ref_K4000.h5ad",
+    ("sepsis", "bulk2scDiff_measured"): COMP_DIR / "ye2026_sepsis/bulk2scdiff_measured_ye2026_sepsis_fig5ref_K4000.h5ad",
+    ("covid", "bulk2scDiff_measured"): COMP_DIR / "imperial_eskd/bulk2scdiff_measured_imperial_eskd_fig5ref_K4000.h5ad",
 }
 
 LBL_FILE = {
@@ -65,6 +67,8 @@ LBL_FILE = {
     ("covid", "Bulk2SC"): OUT_ROOT / "annotated/cell_labels_bulk2sc_covid.csv.gz",
     ("sepsis", "bulk2scDiff"): OUT_ROOT / "annotated/cell_labels_bulk2scdiff_cal_sepsis.csv.gz",
     ("covid", "bulk2scDiff"): OUT_ROOT / "annotated/cell_labels_bulk2scdiff_cal_covid.csv.gz",
+    ("sepsis", "bulk2scDiff_measured"): OUT_ROOT / "annotated/cell_labels_bulk2scdiff_measured_sepsis.csv.gz",
+    ("covid", "bulk2scDiff_measured"): OUT_ROOT / "annotated/cell_labels_bulk2scdiff_measured_covid.csv.gz",
 }
 
 # Exact 14 Sepsis & 13 COVID prespecified rare states + exact verified parent-lineage denominator definitions
@@ -388,8 +392,8 @@ def step3_interpatient_similarity_and_markers():
                 prof_vecs.append(v)
                 prof_meta.append(("Real", st, str(samp), str(sub_o.loc[ix_a[0], "patient"]), str(sub_o.loc[ix_a[0], "group"]), len(ix_a)))
 
-        # 2) PBISC, Bulk2SC, bulk2scDiff
-        for src in ["PBISC", "Bulk2SC", "bulk2scDiff"]:
+        # 2) PBISC, Bulk2SC, bulk2scDiff (cal), bulk2scDiff_measured
+        for src in ["PBISC", "Bulk2SC", "bulk2scDiff", "bulk2scDiff_measured"]:
             lbl = pd.read_csv(LBL_FILE[(coh, src)])
             if coh == "sepsis":
                 vm = (lbl["in_primary_scope"] == True) & lbl["group"].astype(str).isin(["adult_HC", "adult_sepsis"])
@@ -503,7 +507,7 @@ def step3_interpatient_similarity_and_markers():
         arch_sim = pd.read_csv(REV_TAB / "fig6_similarity_summary_24groups.csv")
         print(f"\n=== Step 3 [{coh}] Inter-Patient Rare-State Similarity ({time.time()-t0:.1f}s) ===")
         for st in states:
-            for src in ["Real", "PBISC", "scSemiProfiler", "Bulk2SC", "bulk2scDiff"]:
+            for src in ["Real", "PBISC", "scSemiProfiler", "Bulk2SC", "bulk2scDiff", "bulk2scDiff_measured"]:
                 sub = mdf[(mdf["subset"] == st) & (mdf["source"] == src)]
                 n_p = int(len(sub))
                 med = float(sub["median_interpatient_r"].median()) if n_p > 0 else np.nan

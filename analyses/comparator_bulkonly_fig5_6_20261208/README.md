@@ -59,7 +59,7 @@ python analyses/comparator_bulkonly_fig5_6_20261208/verify_tables.py --export-xl
 | `verify_tables.py` | `tables/00_data_manifest.csv` SHA-256 무결성 및 핵심 통계량 독립 재계산 검산 |
 | `style_5way.py` | 공통 출판 스타일(색상, 폰트, 벡터/PNG 저장) |
 | `download_comparator_matrices.py` | GitHub Release(`v2026.12.08-bulk2sc-bulk2scdiff-cells`)에서 Bulk2SC·bulk2scDiff annotated `.h5ad` 행렬·Pseudobulk·Harmony 임베딩 자동 다운로드 및 SHA-256 검증 CLI |
-| `annotated_cells/` | Bulk2SC 및 bulk2scDiff(`cal` 전세포 488k/656k, `measured` pub60k 민감도 60k) 세포 단위 Real A 30-NN 전이 라벨 CSV 6종(`.csv.gz`, 총 19.4 MB) |
+| `annotated_cells/` | Bulk2SC 및 bulk2scDiff(`cal`·`measured` 모두 전세포 488k/656k; 기존 `measured` pub60k 60k 보존) 세포 단위 Real A 30-NN 전이 라벨 CSV(`.csv.gz`) |
 | `code/plot_unified_manuscript_portable.py` | 최종 통합 **Figure 5, Figure 6, Supplementary Figures 1–9** 생성 모듈 (번들 데이터 전용) |
 | `code/plot_fig5_portable.py`, `plot_fig6_portable.py`, `plot_qc_portable.py` | 개별 진단 그림 27종 생성 모듈 (번들 데이터 전용) |
 | `code/raw_pipeline/` | 원시 `.h5ad`부터 라벨 전이(`01`), 매트릭스·깊이 QC(`02a`/`02b`, `matched_panel_umi`, `common_panel_umi`, `comparator_umi_variation`, `pbisc_depth_audit`, `pbisc_reference_depth_archive`), UMAP(`03`), Fig. 5/6 계산(`04`/`05`), 민감도(`09`/`10`), post-Harmony iLISI(`12`), annotated `.h5ad` 조립(`13`)을 수행한 원본 분석 코드 전체 |
@@ -91,12 +91,12 @@ python analyses/comparator_bulkonly_fig5_6_20261208/verify_tables.py --export-xl
 
 ## Bulk2SC 및 bulk2scDiff 생성 세포 라벨 CSV & Annotated `.h5ad` 행렬 자료
 
-- **세포별 라벨 CSV (Git `main` 직접 수록, `annotated_cells/`, 6종 총 19.4 MB)**:
+- **세포별 라벨 CSV (Git `main` 직접 수록, `annotated_cells/`)**:
   - `cell_labels_bulk2sc_sepsis.csv.gz` (`488,000` cells), `cell_labels_bulk2sc_covid.csv.gz` (`656,000` cells)
   - `cell_labels_bulk2scdiff_cal_sepsis.csv.gz` (`488,000` cells), `cell_labels_bulk2scdiff_cal_covid.csv.gz` (`656,000` cells)
-  - `cell_labels_bulk2scdiff_measured_sepsis_pub60k.csv.gz` (`60,000` pub60k cells), `cell_labels_bulk2scdiff_measured_covid_pub60k.csv.gz` (`60,000` pub60k cells)
-- **대용량 Annotated `.h5ad` 단일세포 카운트 행렬 · Pseudobulk · Harmony 30D 임베딩 (GitHub Release [`v2026.12.08-bulk2sc-bulk2scdiff-cells`](https://github.com/paperhwi/PBISC_scRNAseq/releases/tag/v2026.12.08-bulk2sc-bulk2scdiff-cells), 총 2.71 GB)**:
-  - 모든 `.h5ad`는 원본 카운트 행렬 `X`와 `var`를 바이트 변경 없이 보존하면서 `obs`에 Real A post-Harmony 30-NN 전이 라벨(`celltype_broad`, `celltype_major`, `celltype_fine`, `transfer_confidence`, `label_source`, `in_published_60k`, `in_primary_scope`), `uns['raw_input_sha256']`, `uns['annotation']`을 병합했습니다(`bulk2sc`·`bulk2scdiff_cal`은 `obsm['X_umap_post_harmony_pub60k']` 포함; `bulk2scdiff_measured`는 전세포 원본 `X` + `pub60k` 6만 세포 민감도 라벨 수록).
+  - `cell_labels_bulk2scdiff_measured_sepsis.csv.gz` (`488,000` cells), `cell_labels_bulk2scdiff_measured_covid.csv.gz` (`656,000` cells) *(기존 `*_pub60k.csv.gz` 60k 부분집합 파일도 호환성 유지를 위해 보존)*
+- **대용량 Annotated `.h5ad` 단일세포 카운트 행렬 · Pseudobulk · Harmony 30D 임베딩 (GitHub Release [`v2026.12.08-bulk2sc-bulk2scdiff-cells`](https://github.com/paperhwi/PBISC_scRNAseq/releases/tag/v2026.12.08-bulk2sc-bulk2scdiff-cells), 총 2.72 GB)**:
+  - 모든 `.h5ad`는 원본 카운트 행렬 `X`와 `var`를 바이트 변경 없이 보존하면서 `obs`에 전세포(`488,000` / `656,000`) Real A post-Harmony 30-NN 전이 라벨(`celltype_broad`, `celltype_major`, `celltype_fine`, `transfer_confidence`, `label_source`, `in_published_60k`, `in_primary_scope`), `uns['raw_input_sha256']`, `uns['annotation']`을 병합했습니다(`bulk2sc`·`bulk2scdiff_cal`은 `obsm['X_umap_post_harmony_pub60k']` 포함).
   - 다운로드 및 SHA-256 자동 검증:
     ```bash
     python analyses/comparator_bulkonly_fig5_6_20261208/download_comparator_matrices.py --list

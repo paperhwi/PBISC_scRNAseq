@@ -90,9 +90,9 @@ SPECS = [
         "method": "bulk2scdiff_measured",
         "ilisi_source": "bulk2scDiff_measured",
         "raw_rel": "ye2026_sepsis/bulk2scdiff_measured_ye2026_sepsis_fig5ref_K4000.h5ad",
-        "lbl_file": "cell_labels_bulk2scdiff_measured_sepsis_pub60k.csv.gz",
-        "out_name": "bulk2scdiff_measured_ye2026_sepsis_fig5ref_K4000_annotated_pub60k.h5ad",
-        "full_annotated": False,
+        "lbl_file": "cell_labels_bulk2scdiff_measured_sepsis.csv.gz",
+        "out_name": "bulk2scdiff_measured_ye2026_sepsis_fig5ref_K4000_annotated.h5ad",
+        "full_annotated": True,
         "has_umap": False,
     },
     {
@@ -100,9 +100,9 @@ SPECS = [
         "method": "bulk2scdiff_measured",
         "ilisi_source": "bulk2scDiff_measured",
         "raw_rel": "imperial_eskd/bulk2scdiff_measured_imperial_eskd_fig5ref_K4000.h5ad",
-        "lbl_file": "cell_labels_bulk2scdiff_measured_covid_pub60k.csv.gz",
-        "out_name": "bulk2scdiff_measured_imperial_eskd_fig5ref_K4000_annotated_pub60k.h5ad",
-        "full_annotated": False,
+        "lbl_file": "cell_labels_bulk2scdiff_measured_covid.csv.gz",
+        "out_name": "bulk2scdiff_measured_imperial_eskd_fig5ref_K4000_annotated.h5ad",
+        "full_annotated": True,
         "has_umap": False,
     },
 ]
@@ -285,7 +285,11 @@ def assemble_one(spec: dict, exp_sha: dict, ilisi_df: pd.DataFrame) -> dict:
         "bytes": sz,
         "sha256": out_sha,
         "raw_input_sha256": raw_sha,
-        "notes": "All cells labeled + pub60k post-Harmony UMAP" if spec["full_annotated"] else "Full raw counts + pub60k sensitivity labels",
+        "notes": (
+            "All cells labeled + pub60k post-Harmony UMAP"
+            if (spec["full_annotated"] and spec["has_umap"])
+            else ("All cells labeled" if spec["full_annotated"] else "Full raw counts + pub60k sensitivity labels")
+        ),
     }
 
 
@@ -303,12 +307,41 @@ def build_tar_gz(tar_path: Path, files: list[Path], arc_prefix: str) -> dict:
 
 
 def main():
+    skip_existing = "--skip-existing" in sys.argv
     exp_sha = load_expected_sha()
     ilisi_df = pd.read_csv(ILISI_CSV)
     manifest = []
 
     for spec in SPECS:
-        manifest.append(assemble_one(spec, exp_sha, ilisi_df))
+        out_path = H5_OUT_DIR / spec["out_name"]
+        if skip_existing and out_path.exists():
+            a_ex = ad.read_h5ad(out_path, backed="r")
+            n_obs, n_vars = int(a_ex.n_obs), int(a_ex.n_vars)
+            raw_sha = str(a_ex.uns.get("raw_input_sha256", exp_sha[spec["raw_rel"]]))
+            a_ex.file.close()
+            out_sha = sha256_file(out_path)
+            sz = out_path.stat().st_size
+            print(f"[SKIP] {out_path.name} ({sz/1e6:.2f} MB) sha256={out_sha[:16]}...", flush=True)
+            manifest.append({
+                "asset_name": out_path.name,
+                "local_path": str(out_path),
+                "category": "annotated_h5ad",
+                "cohort": spec["cohort"],
+                "method": spec["method"],
+                "n_cells_total": n_obs,
+                "n_cells_annotated": n_obs if spec["full_annotated"] else 60000,
+                "n_genes": n_vars,
+                "bytes": sz,
+                "sha256": out_sha,
+                "raw_input_sha256": raw_sha,
+                "notes": (
+                    "All cells labeled + pub60k post-Harmony UMAP"
+                    if (spec["full_annotated"] and spec["has_umap"])
+                    else ("All cells labeled" if spec["full_annotated"] else "Full raw counts + pub60k sensitivity labels")
+                ),
+            })
+        else:
+            manifest.append(assemble_one(spec, exp_sha, ilisi_df))
 
     # Bundle Bulk2SC & bulk2scDiff pseudobulk matrices
     pb_dir = ANN_DIR / "pseudobulks"
@@ -318,7 +351,11 @@ def main():
     ]
     assert len(pb_files) == 20 or len(pb_files) == 18, f"Unexpected pseudobulk file count: {[p.name for p in pb_files]}"
     pb_tar = REL_DIR / "bulk2sc_bulk2scdiff_pseudobulks.tar.gz"
-    pb_info = build_tar_gz(pb_tar, pb_files, "pseudobulks")
+    if skip_existing and pb_tar.exists():
+        pb_info = {"asset_name": pb_tar.name, "local_path": str(pb_tar), "bytes": pb_tar.stat().st_size, "sha256": sha256_file(pb_tar), "n_files": len(pb_files)}
+        print(f"[SKIP] {pb_tar.name} ({pb_info['bytes']/1e6:.2f} MB) sha256={pb_info['sha256'][:16]}...", flush=True)
+    else:
+        pb_info = build_tar_gz(pb_tar, pb_files, "pseudobulks")
     manifest.append({
         "asset_name": pb_info["asset_name"],
         "local_path": pb_info["local_path"],
@@ -342,7 +379,11 @@ def main():
     ]
     assert len(emb_files) == 6, f"Unexpected embedding count: {[p.name for p in emb_files]}"
     emb_tar = REL_DIR / "bulk2sc_bulk2scdiff_harmony_embeddings_pub60k.tar.gz"
-    emb_info = build_tar_gz(emb_tar, emb_files, "harmony_embeddings_pub60k")
+    if skip_existing and emb_tar.exists():
+        emb_info = {"asset_name": emb_tar.name, "local_path": str(emb_tar), "bytes": emb_tar.stat().st_size, "sha256": sha256_file(emb_tar), "n_files": len(emb_files)}
+        print(f"[SKIP] {emb_tar.name} ({emb_info['bytes']/1e6:.2f} MB) sha256={emb_info['sha256'][:16]}...", flush=True)
+    else:
+        emb_info = build_tar_gz(emb_tar, emb_files, "harmony_embeddings_pub60k")
     manifest.append({
         "asset_name": emb_info["asset_name"],
         "local_path": emb_info["local_path"],
